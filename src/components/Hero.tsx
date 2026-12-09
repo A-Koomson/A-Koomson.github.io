@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Download } from 'lucide-react'
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { getProfile, getSocialLinks } from '../services/content'
 import { fadeUpDelay } from '../utils/motion'
 import { BandDecor, BandWavesBottom } from './BandDecor'
@@ -8,9 +10,12 @@ import { ProfileImage } from './ProfileImage'
 import { SocialLinks } from './SocialLinks'
 import { WordReveal } from './WordReveal'
 
+const HeroScene = lazy(() => import('./HeroScene'))
+
 export function Hero() {
   const profile = getProfile()
   const social = getSocialLinks()
+  const reducedMotion = usePrefersReducedMotion()
   const cvHref = `${import.meta.env.BASE_URL}${profile.cvPath.replace(/^\//, '')}`
 
   return (
@@ -55,7 +60,10 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="page-header__orb">
+          <Suspense fallback={null}>
+            <HeroScene reducedMotion={reducedMotion} />
+          </Suspense>
+          <div className="page-header__orb hero__orb">
             <ProfileImage />
           </div>
         </motion.div>

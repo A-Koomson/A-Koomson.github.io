@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { Seo } from '../components/Seo'
 import { Services } from '../components/Services'
+import { TechMarquee } from '../components/TechMarquee'
 import { SkillCard } from '../components/SkillCard'
 import { getEducation, getExperience, getFeaturedProjects, getProfile, getSkillCategories } from '../services/content'
 import { displayText, isPlaceholder } from '../utils/placeholders'
@@ -30,6 +31,7 @@ export function HomePage() {
           <IdentityFacts />
         </div>
       </section>
+      <TechMarquee />
       <section className="home-intro">
         <div className="container about__grid">
           <SectionHeading index="01" eyebrow="Introduction" title="Engineer. Student. Builder." />

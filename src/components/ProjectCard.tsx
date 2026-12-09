@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom'
 import type { Project } from '../types'
 import { duration, easeOut } from '../utils/motion'
 import { displayText, visibleList } from '../utils/placeholders'
+import { ProjectCover } from './ProjectCover'
+import { TiltCard } from './TiltCard'
 
 export type ProjectCardTone = 'light' | 'olive' | 'dark'
 
@@ -32,6 +34,7 @@ export function ProjectCard({ project, featured = false, tone = 'light' }: Proje
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: duration.slow, ease: easeOut }}
     >
+      <TiltCard className="project-card-tilt" max={6}>
       <Link
         to={`/projects/${project.id}/`}
         className={`project-card project-card--${tone} ${featured ? 'project-card--featured' : ''}`}
@@ -49,7 +52,7 @@ export function ProjectCard({ project, featured = false, tone = 'light' }: Proje
               onError={() => setImageFailed(true)}
             />
           ) : (
-            <span className="project-card__fallback">{project.name}</span>
+            <ProjectCover name={project.name} />
           )}
         </span>
         <span className="project-card__body">
@@ -72,6 +75,7 @@ export function ProjectCard({ project, featured = false, tone = 'light' }: Proje
           </p>
         </span>
       </Link>
+      </TiltCard>
     </motion.div>
   )
 }

@@ -4,6 +4,7 @@ import type { ComponentType } from 'react'
 import { getServices } from '../services/content'
 import type { Service } from '../types'
 import { fadeUp, stagger, viewportOnce } from '../utils/motion'
+import { TiltCard } from './TiltCard'
 
 const icons: Record<Service['icon'], ComponentType<{ size?: number; strokeWidth?: number }>> = {
   backend: Server,
@@ -29,7 +30,8 @@ export function Services() {
       {items.map((service, index) => {
         const Icon = icons[service.icon]
         return (
-          <motion.article key={service.id} className="service-card" variants={fadeUp}>
+          <motion.article key={service.id} className="service-card-shell" variants={fadeUp}>
+            <TiltCard className="service-card" max={8}>
             <div className="service-card__top">
               <span className="service-card__index">{String(index + 1).padStart(2, '0')}</span>
               <span className="service-card__icon" aria-hidden="true">
@@ -43,6 +45,7 @@ export function Services() {
                 <span key={tech}>{tech}</span>
               ))}
             </div>
+            </TiltCard>
           </motion.article>
         )
       })}

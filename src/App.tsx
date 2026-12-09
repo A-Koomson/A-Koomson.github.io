@@ -1,5 +1,5 @@
 import { MotionConfig } from 'framer-motion'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
 import { GoatCounter } from './components/GoatCounter'
 import { Layout } from './components/Layout'
 import { ThemeProvider } from './hooks/useTheme'
@@ -14,11 +14,14 @@ import { ServicesPage } from './pages/ServicesPage'
 import { SkillsPage } from './pages/SkillsPage'
 import { YouTubePage } from './pages/YouTubePage'
 
+// Hash routing is only used for standalone previews; the live site keeps clean URLs.
+const Router = import.meta.env.VITE_HASH_ROUTER === '1' ? HashRouter : BrowserRouter
+
 export default function App() {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
-        <BrowserRouter>
+        <Router>
           <GoatCounter />
           <Routes>
             <Route path="/" element={<Layout />}>
@@ -50,7 +53,7 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
-        </BrowserRouter>
+        </Router>
       </MotionConfig>
     </ThemeProvider>
   )

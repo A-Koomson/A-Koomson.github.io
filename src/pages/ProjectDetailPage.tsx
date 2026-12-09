@@ -7,6 +7,7 @@ import { GithubIcon } from '../components/icons'
 import { getProjectById } from '../services/content'
 import { fadeIn, viewportOnce } from '../utils/motion'
 import { isPlaceholder, visibleList } from '../utils/placeholders'
+import { ProjectCover } from '../components/ProjectCover'
 
 export function ProjectDetailPage() {
   const { projectId } = useParams()
@@ -47,7 +48,13 @@ export function ProjectDetailPage() {
                 alt={`${project.name} visual`}
               />
             </Reveal>
-          ) : null}
+          ) : (
+            <Reveal delay={0.08}>
+              <div className="case-study__cover">
+                <ProjectCover name={project.name} />
+              </div>
+            </Reveal>
+          )}
         </div>
         {solution ? (
           <section className="case-architecture">
