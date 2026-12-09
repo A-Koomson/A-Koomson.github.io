@@ -59,8 +59,14 @@ export interface Project {
   /** How the project image should sit in cards and case studies. */
   imageFit?: 'cover' | 'contain'
   featured?: boolean
+  /** Short context shown above the title, e.g. where or why it was built. */
+  context?: string
+  /** Filter groups on the Projects page. */
+  categories: ProjectCategory[]
   details: ProjectDetails
 }
+
+export type ProjectCategory = 'Backend' | 'Payments' | 'Full-stack' | 'Mobile' | 'Data & AI'
 
 export interface Skill {
   name: string
@@ -113,4 +119,6 @@ export interface Service {
   description: string
   technologies: string[]
   icon: 'backend' | 'web' | 'api' | 'database' | 'architecture' | 'cloud' | 'custom'
+  /** Project ids that show this service in practice. */
+  proof?: string[]
 }

@@ -19,6 +19,8 @@ export const projects: Project[] = [
     liveUrl: 'https://www.pidaso.com/payroll/auth/signin',
     image: payrollImage,
     featured: true,
+    context: 'SkilledHQ · Production',
+    categories: ['Backend', 'Payments'],
     details: {
       problem:
         'Payroll and business applications need consistent employee, pay-schedule, invoice, and payment records across related workflows.',
@@ -40,6 +42,8 @@ export const projects: Project[] = [
     liveUrl: 'https://paypilot-dk1.pages.dev',
     image: paymentImage,
     featured: true,
+    context: 'PayPal AI Hackathon 2026',
+    categories: ['Backend', 'Payments', 'Full-stack', 'Data & AI'],
     details: {
       problem:
         'Small merchants lose money to unpaid invoices and payments that never get matched to the right order, and they rarely have time to dig through transaction exports.',
@@ -59,6 +63,8 @@ export const projects: Project[] = [
     githubUrl: null,
     liveUrl: null,
     image: atuGoImage,
+    context: 'Accra Technical University',
+    categories: ['Mobile'],
     details: {
       problem: 'Students and visitors need help finding their way around the university campus.',
       solution:
@@ -78,6 +84,8 @@ export const projects: Project[] = [
     githubUrl: null,
     liveUrl: 'https://qraftiq.com',
     image: ecommerceImage,
+    context: 'SkilledHQ · Production',
+    categories: ['Backend', 'Full-stack'],
     details: {
       problem:
         'An e-commerce application needs connected workflows for creating stores, publishing products, and managing orders.',
@@ -98,6 +106,8 @@ export const projects: Project[] = [
     githubUrl: null,
     liveUrl: null,
     image: churchImage,
+    context: 'Full-stack platform',
+    categories: ['Backend', 'Full-stack'],
     details: {
       problem:
         'A church needs a public website its own team can keep up to date — events, pages, giving and contact — without asking a developer for every change.',
@@ -118,6 +128,8 @@ export const projects: Project[] = [
     githubUrl: null,
     liveUrl: null,
     image: salonImage,
+    context: 'Booking & e-commerce',
+    categories: ['Backend', 'Full-stack'],
     details: {
       problem:
         'A salon needs a simple way for customers to book appointments and browse related products while staff manage bookings and catalog items.',
@@ -138,6 +150,8 @@ export const projects: Project[] = [
     githubUrl: null,
     liveUrl: null,
     image: studentImage,
+    context: 'Machine learning',
+    categories: ['Backend', 'Full-stack', 'Data & AI'],
     details: {
       problem:
         'Academic teams need a way to manage student records and explore early signals of students who may be academically at risk.',
@@ -159,6 +173,8 @@ export const projects: Project[] = [
     liveUrl: null,
     image: referralImage,
     featured: false,
+    context: 'Hackathon prototype',
+    categories: ['Backend', 'Full-stack', 'Data & AI'],
     details: {
       problem:
         'Emergency referral documentation can contain missing or contradictory information, while receiving-facility capabilities and availability can be unclear.',
@@ -180,6 +196,8 @@ export const projects: Project[] = [
     liveUrl: null,
     image: null,
     featured: false,
+    context: 'Academic',
+    categories: ['Data & AI'],
     details: {
       problem:
         'A historical passenger dataset provides a practical setting for investigating missing values, relationships between variables, and a binary classification task.',
@@ -201,6 +219,8 @@ export const projects: Project[] = [
     liveUrl: null,
     image: null,
     featured: false,
+    context: 'Flutter demo',
+    categories: ['Mobile'],
     details: {
       problem:
         "A simple registration interface should collect an attendee's name, church group, and contact number and clearly show the submitted details.",
