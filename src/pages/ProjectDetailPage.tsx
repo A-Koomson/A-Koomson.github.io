@@ -8,6 +8,7 @@ import { getProjectById } from '../services/content'
 import { fadeIn, viewportOnce } from '../utils/motion'
 import { isPlaceholder, visibleList } from '../utils/placeholders'
 import { ProjectCover } from '../components/ProjectCover'
+import { TiltCard } from '../components/TiltCard'
 
 export function ProjectDetailPage() {
   const { projectId } = useParams()
@@ -42,17 +43,21 @@ export function ProjectDetailPage() {
           </Reveal>
           {project.image ? (
             <Reveal delay={0.08}>
+              <TiltCard className="case-study__tilt" max={4}>
               <img
                 className={`case-study__image${project.imageFit === 'contain' ? ' case-study__image--contain' : ''}`}
                 src={project.image}
                 alt={`${project.name} visual`}
               />
+              </TiltCard>
             </Reveal>
           ) : (
             <Reveal delay={0.08}>
-              <div className="case-study__cover">
-                <ProjectCover name={project.name} />
-              </div>
+              <TiltCard className="case-study__tilt" max={4}>
+                <div className="case-study__cover">
+                  <ProjectCover name={project.name} />
+                </div>
+              </TiltCard>
             </Reveal>
           )}
         </div>

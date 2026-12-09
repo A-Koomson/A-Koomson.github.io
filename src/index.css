@@ -2970,3 +2970,102 @@ button {
 .case-architecture .case-label {
   color: var(--color-yellow);
 }
+
+/* ---------- Page-header 3D scenes ---------- */
+.page-header__orb {
+  position: relative;
+}
+
+.page-scene {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.page-scene.is-ready {
+  opacity: 1;
+}
+
+.page-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.page-header__orb:has(.page-scene.is-ready) .technical-figure {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.page-header__figure {
+  animation: orb-float 7s ease-in-out infinite;
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ---------- Experience timeline: scroll-drawn progress ---------- */
+.timeline-wrap {
+  position: relative;
+}
+
+.timeline__segment--draw {
+  transform-origin: 50% 0%;
+  width: 2px;
+  background: linear-gradient(var(--color-yellow), var(--color-green));
+}
+
+.timeline__tilt {
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.timeline__item {
+  transform-style: preserve-3d;
+}
+
+/* ---------- Tilt wrappers on other pages ---------- */
+.contact__tilt {
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.contact__tilt > .contact__channel {
+  width: 100%;
+}
+
+.video-card {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.case-study__tilt {
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.skill-card {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header__figure {
+    animation: none;
+  }
+}
+
+.experience {
+  overflow-x: clip;
+}

@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { Link } from 'react-router-dom'
 import { fadeUp, labelReveal, stagger } from '../utils/motion'
 import { BandDecor, BandWavesBottom } from './BandDecor'
 import { TechnicalFigure, type TechnicalFigureVariant } from './TechnicalFigure'
+
+const PageScene = lazy(() => import('./PageScene'))
 
 interface PageHeaderProps {
   eyebrow: string
@@ -13,6 +16,7 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ eyebrow, title, description, figure }: PageHeaderProps) {
+  const reducedMotion = usePrefersReducedMotion()
   return (
     <motion.div className="page-header" variants={stagger} initial="hidden" animate="visible">
       <BandDecor patternId={`page-grid-${eyebrow.toLowerCase()}`} />
@@ -39,6 +43,9 @@ export function PageHeader({ eyebrow, title, description, figure }: PageHeaderPr
           <motion.div className="page-header__figure" variants={fadeUp}>
             <div className="page-header__orb">
               <TechnicalFigure variant={figure} />
+              <Suspense fallback={null}>
+                <PageScene variant={figure} reducedMotion={reducedMotion} />
+              </Suspense>
             </div>
           </motion.div>
         ) : null}

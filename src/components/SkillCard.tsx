@@ -14,13 +14,15 @@ export function SkillCard({ skill, index }: SkillCardProps) {
   return (
     <motion.article
       className={`skill-card ${learning ? 'skill-card--learning' : ''}`}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18, rotateX: -55 }}
       whileInView={{
         opacity: 1,
         y: 0,
-        transition: { duration: 0.4, delay: Math.min(index * 0.05, 0.28), ease: easeOut },
+        rotateX: 0,
+        transition: { duration: 0.6, delay: Math.min(index * 0.06, 0.36), ease: easeOut },
       }}
-      whileHover={{ y: -4, transition: { duration: 0.22, ease: easeOut } }}
+      whileHover={{ y: -4, rotateX: 6, rotateY: -6, transition: { duration: 0.22, ease: easeOut } }}
+      style={{ transformPerspective: 700, transformOrigin: '50% 100%' }}
       viewport={{ once: true, amount: 0.3 }}
     >
       <span className="skill-card__mark" aria-hidden="true">

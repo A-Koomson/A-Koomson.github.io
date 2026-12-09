@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { Video } from '../types'
 import { duration, easeOut } from '../utils/motion'
 import { extractYouTubeId, youtubeThumbnail, youtubeWatchUrl } from '../utils/youtube'
+import { useTilt } from '../hooks/useTilt'
 
 interface VideoCardProps {
   video: Video
@@ -14,6 +15,7 @@ interface VideoCardProps {
 export function VideoCard({ video, index = 0, featured = false }: VideoCardProps) {
   const id = extractYouTubeId(video.youtubeUrl)
   const [quality, setQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault')
+  const tilt = useTilt(5)
 
   if (!id) {
     return (
@@ -35,7 +37,10 @@ export function VideoCard({ video, index = 0, featured = false }: VideoCardProps
       whileHover={{ y: -3, transition: { duration: 0.22, ease: easeOut } }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: duration.slow, delay: Math.min(index * 0.06, 0.24), ease: easeOut }}
+      style={tilt.style}
+      {...tilt.handlers}
     >
+      {tilt.enabled ? <motion.span className="tilt__glare" style={{ background: tilt.glare }} aria-hidden="true" /> : null}
       <a className="video-card__media" href={href} target="_blank" rel="noreferrer noopener">
         <img
           src={thumbnail}

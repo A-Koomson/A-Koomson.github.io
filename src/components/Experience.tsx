@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
+import { TiltCard } from './TiltCard'
 import { getExperience } from '../services/content'
 import { displayText, isPlaceholder } from '../utils/placeholders'
-import { fadeUp, stagger, viewportOnce } from '../utils/motion'
+import { stagger, viewportOnce } from '../utils/motion'
 
 export function Experience() {
   const entries = getExperience()
@@ -21,15 +22,38 @@ export function Experience() {
               const responsibilities = entry.responsibilities.filter((item) => !isPlaceholder(item))
               const number = String(index + 1).padStart(2, '0')
               return (
-                <motion.li key={entry.id} className="timeline__item" variants={fadeUp}>
+                <motion.li
+                  key={entry.id}
+                  className="timeline__item"
+                  initial={{ opacity: 0, x: 40, rotateY: -14 }}
+                  whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformPerspective: 1100 }}
+                >
                   <div className="timeline__index-col">
                     <span className="timeline__index">{number}</span>
                     {entry.chapter ? <p className="timeline__chapter">{entry.chapter}</p> : null}
                   </div>
                   <div className="timeline__rail" aria-hidden="true">
-                    <span className="timeline__marker" />
-                    {index < entries.length - 1 ? <span className="timeline__segment" /> : null}
+                    <motion.span
+                      className="timeline__marker"
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true, amount: 1 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.2 }}
+                    />
+                    {index < entries.length - 1 ? (
+                      <motion.span
+                        className="timeline__segment timeline__segment--draw"
+                        initial={{ scaleY: 0 }}
+                        whileInView={{ scaleY: 1 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+                      />
+                    ) : null}
                   </div>
+                  <TiltCard className="timeline__tilt" max={4}>
                   <article className="timeline__card">
                     <p className="timeline__meta">{displayText(entry.dates, 'Dates to be added')}</p>
                     <h2>{entry.company}</h2>
@@ -47,6 +71,7 @@ export function Experience() {
                       <p className="timeline__placeholder">Responsibilities will be added here.</p>
                     )}
                   </article>
+                  </TiltCard>
                 </motion.li>
               )
             })}

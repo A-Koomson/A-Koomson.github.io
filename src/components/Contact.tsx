@@ -2,6 +2,7 @@ import { Mail } from 'lucide-react'
 import { getProfile, getSocialLink } from '../services/content'
 import { GithubIcon, LinkedinIcon, YoutubeIcon } from './icons'
 import { Reveal } from './Reveal'
+import { TiltCard } from './TiltCard'
 
 export function Contact() {
   const profile = getProfile()
@@ -70,6 +71,7 @@ export function Contact() {
         <div className="contact__channels">
           {channels.map((channel, index) => (
             <Reveal key={channel.id} delay={index * 0.06}>
+              <TiltCard className="contact__tilt" max={8}>
               <a
                 className="contact__channel"
                 href={channel.href}
@@ -84,6 +86,7 @@ export function Contact() {
                   <span className="contact__channel-value">{channel.value}</span>
                 </span>
               </a>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
